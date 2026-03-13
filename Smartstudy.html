@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartStudy - خدمات الذكاء الاصطناعي للطلاب</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8B5CF6',
+                        secondary: '#A855F7',
+                        accent: '#C084FC',
+                        dark: '#0F0F0F',
+                        darker: '#050505',
+                        surface: '#1A1A1A',
+                        surfaceLight: '#2D2D2D'
+                    },
+                    fontFamily: {
+                        arabic: ['Cairo', 'sans-serif'],
+                        english: ['Inter', 'sans-serif']
+                    },
+                    animation: {
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                        'gradient': 'gradient 8s linear infinite'
+                    },
+                    keyframes: {
+                        glow: {
+                            '0%': { boxShadow: '0 0 20px rgba(139, 92, 246, 0.3)' },
+                            '100%': { boxShadow: '0 0 40px rgba(139, 92, 246, 0.6), 0 0 60px rgba(168, 85, 247, 0.4)' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        },
+                        gradient: {
+                            '0%, 100%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #050505;
+            overflow-x: hidden;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #8B5CF6 0%, #C084FC 50%, #A855F7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-bg {
+            background: radial-gradient(ellipse at top, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+                        radial-gradient(ellipse at bottom, rgba(168, 85, 247, 0.1) 0%, transparent 50%);
+        }
+        
+        .glass-card {
+            background: rgba(26, 26, 26, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        
+        .glass-card:hover {
+            border-color: rgba(139, 92, 246, 0.5);
+            box-shadow: 0 0 40px rgba(139, 92, 246, 0.3);
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+        
+        .neon-border {
+            position: relative;
+        }
+        
+        .neon-border::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(45deg, #8B5CF6, #C084FC, #A855F7, #8B5CF6);
+            border-radius: inherit;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .neon-border:hover::before {
+            opacity: 1;
+            animation: rotate 3s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #8B5CF6;
+            border-radius: 50%;
+            animation: particle-float 20s infinite linear;
+            opacity: 0.6;
+        }
+        
+        @keyframes particle-float {
+            0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-100vh) translateX(100px); opacity: 0; }
+        }
+        
+        .service-icon {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, rgba(168, 85, 247, 0.1) 100%);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #8B5CF6 0%, #A855F7 100%);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            box-shadow: 0 0 40px rgba(139, 92, 246, 0.6);
+            transform: scale(1.05);
+        }
+        
+        .grid-pattern {
+            background-image: radial-gradient(circle at 1px 1px, rgba(139, 92, 246, 0.15) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+        
+        [dir="ltr"] {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-darker text-white min-h-screen relative">
+
+    <!-- Particles Background -->
+    <div id="particles" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300" id="navbar">
+        <div class="glass-card mx-4 mt-4 rounded-2xl px-6 py-4 flex justify-between items-center max-w-7xl mx-auto">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center animate-glow">
+                    <i class="fas fa-brain text-white text-xl"></i>
+                </div>
+                <span class="text-2xl font-bold gradient-text">SmartStudy</span>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-8" id="nav-links">
+                <a href="#services" class="nav-link hover:text-primary transition-colors font-semibold">الخدمات</a>
+                <a href="#pricing" class="nav-link hover:text-primary transition-colors font-semibold">الأسعار</a>
+                <a href="#contact" class="nav-link hover:text-primary transition-colors font-semibold">تواصل معنا</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button onclick="toggleLanguage()" class="px-4 py-2 rounded-full border border-primary/30 hover:bg-primary/20 transition-all text-sm font-semibold">
+                    <span id="lang-btn">English</span>
+                </button>
+                <button class="md:hidden text-2xl" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 z-40 bg-darker/95 backdrop-blur-xl hidden flex-col items-center justify-center gap-8">
+        <a href="#services" class="text-2xl font-bold hover:text-primary" onclick="toggleMobileMenu()">الخدمات</a>
+        <a href="#pricing" class="text-2xl font-bold hover:text-primary" onclick="toggleMobileMenu()">الأسعار</a>
+        <a href="#contact" class="text-2xl font-bold hover:text-primary" onclick="toggleMobileMenu()">تواصل معنا</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 px-4 hero-bg grid-pattern min-h-screen flex items-center">
+        <div class="max-w-7xl mx-auto w-full">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="text-center md:text-right animate-slide-up">
+                    <div class="inline-block px-4 py-2 rounded-full bg-primary/10 border border-primary/30 mb-6">
+                        <span class="text-primary font-semibold text-sm">🚀 مدعوم بالذكاء الاصطناعي المتقدم</span>
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                        <span class="block text-white">اختصر وقتك</span>
+                        <span class="gradient-text">وحسّن دراستك</span>
+                    </h1>
+                    <p class="text-gray-400 text-lg md:text-xl mb-8 max-w-lg mx-auto md:mx-0" id="hero-desc">
+                        خدمات ذكية للطلاب: تلخيص الفيديوهات، إنشاء السير الذاتية، كتابة التقارير والترجمة الاحترافية - كلها باستخدام أحدث تقنيات الذكاء الاصطناعي
+                    </p>
+                    <div class="flex gap-4 justify-center md:justify-start">
+                        <a href="#services" class="btn-primary px-8 py-4 rounded-full font-bold text-lg inline-flex items-center gap-2">
+                            ابدأ الآن <i class="fas fa-arrow-left"></i>
+                        </a>
+                        <a href="#contact" class="px-8 py-4 rounded-full border border-white/20 hover:bg-white/5 transition-all font-bold text-lg">
+                            تواصل معنا
+                        </a>
+                    </div>
+                    
+                    <div class="mt-12 flex gap-8 justify-center md:justify-start text-gray-400">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-white">+1000</div>
+                            <div class="text-sm">طالب سعيد</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-white">+5000</div>
+                            <div class="text-sm">مهمة منجزة</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-white">24/7</div>
+                            <div class="text-sm">دعم فني</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative animate-float hidden md:block">
+                    <div class="relative w-full h-[500px]">
+                        <div class="absolute inset-0 bg-gradient-to-br from-primary/20 to-secondary/20 rounded-3xl blur-3xl"></div>
+                        <div class="absolute top-10 right-10 glass-card p-6 rounded-2xl animate-pulse-slow">
+                            <i class="fas fa-video text-4xl text-primary mb-2"></i>
+                            <div class="text-sm text-gray-400">تلخيص فيديو</div>
+                            <div class="text-xl font-bold">YouTube</div>
+                        </div>
+                        <div class="absolute bottom-20 left-10 glass-card p-6 rounded-2xl animate-pulse-slow" style="animation-delay: 1s;">
+                            <i class="fas fa-file-alt text-4xl text-secondary mb-2"></i>
+                            <div class="text-sm text-gray-400">إنشاء</div>
+                            <div class="text-xl font-bold">CV احترافي</div>
+                        </div>
+                        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 glass-card p-8 rounded-3xl border-2 border-primary/50 shadow-2xl shadow-primary/20">
+                            <i class="fas fa-robot text-6xl gradient-text mb-4 block text-center"></i>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold mb-2">AI Powered</div>
+                                <div class="text-gray-400">ذكاء اصطناعي متقدم</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 px-4 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 gradient-text" id="services-title">خدماتنا الذكية</h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto" id="services-desc">
+                    اختر الخدمة التي تحتاجها وسيقوم الذكاء الاصطناعي بإنجازها باحترافية عالية
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Video Summarization -->
+                <div class="glass-card rounded-3xl p-8 neon-border group cursor-pointer" onclick="openServiceModal('video')">
+                    <div class="service-icon w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-video text-3xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3" id="service-1-title">تلخيص فيديوهات YouTube</h3>
+                    <p class="text-gray-400 mb-4 text-sm" id="service-1-desc">
+                        أرسل رابط أي فيديو وسنقدم لك ملخصاً ذكياً مع النقاط الرئيسية
+                    </p>
+                    <div class="flex justify-between items-center mt-6">
+                        <span class="text-2xl font-bold text-primary">$3</span>
+                        <span class="text-sm text-gray-500 line-through">$5</span>
+                    </div>
+                    <button class="w-full mt-4 py-3 rounded-xl bg-primary/10 hover:bg-primary/20 text-primary font-semibold transition-all border border-primary/30">
+                        اطلب الآن
+                    </button>
+                </div>
+
+                <!-- CV Creation -->
+                <div class="glass-card rounded-3xl p-8 neon-border group cursor-pointer" onclick="openServiceModal('cv')">
+                    <div class="service-icon w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-id-card text-3xl text-secondary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3" id="service-2-title">إنشاء السيرة الذاتية</h3>
+                    <p class="text-gray-400 mb-4 text-sm" id="service-2-desc">
+                        CV احترافي بتصميم عصري يبرز مهاراتك وخبراتك بشكل جذاب
+                    </p>
+                    <div class="flex justify-between items-center mt-6">
+                        <span class="text-2xl font-bold text-secondary">$3</span>
+                        <span class="text-sm text-gray-500 line-through">$6</span>
+                    </div>
+                    <button class="w-full mt-4 py-3 rounded-xl bg-secondary/10 hover:bg-secondary/20 text-secondary font-semibold transition-all border border-secondary/30">
+                        اطلب الآن
+                    </button>
+                </div>
+
+                <!-- Report Writing -->
+                <div class="glass-card rounded-3xl p-8 neon-border group cursor-pointer" onclick="openServiceModal('report')">
+                    <div class="service-icon w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-file-alt text-3xl text-accent"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3" id="service-3-title">كتابة التقارير</h3>
+                    <p class="text-gray-400 mb-4 text-sm" id="service-3-desc">
+                        تقارير أكاديمية ومهنية منظمة بدقة عالية ومصادر موثوقة
+                    </p>
+                    <div class="flex justify-between items-center mt-6">
+                        <span class="text-2xl font-bold text-accent">$3</span>
+                        <span class="text-sm text-gray-500 line-through">$5</span>
+                    </div>
+                    <button class="w-full mt-4 py-3 rounded-xl bg-accent/10 hover:bg-accent/20 text-accent font-semibold transition-all border border-accent/30">
+                        اطلب الآن
+                    </button>
+                </div>
+
+                <!-- Translation -->
+                <div class="glass-card rounded-3xl p-8 neon-border group cursor-pointer" onclick="openServiceModal('translate')">
+                    <div class="service-icon w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-language text-3xl text-purple-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3" id="service-4-title">الترجمة الاحترافية</h3>
+                    <p class="text-gray-400 mb-4 text-sm" id="service-4-desc">
+                        ترجمة دقيقة بين العربية والإنجليزية مع مراعاة السياق الثقافي
+                    </p>
+                    <div class="flex justify-between items-center mt-6">
+                        <span class="text-2xl font-bold text-purple-400">$2</span>
+                        <span class="text-sm text-gray-500 line-through">$4</span>
+                    </div>
+                    <button class="w-full mt-4 py-3 rounded-xl bg-purple-400/10 hover:bg-purple-400/20 text-purple-400 font-semibold transition-all border border-purple-400/30">
+                        اطلب الآن
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="py-20 px-4 bg-surface/30">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-16 gradient-text" id="how-title">كيف يعمل؟</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-primary/20 border-2 border-primary flex items-center justify-center mb-6 text-2xl font-bold text-primary">1</div>
+                    <h3 class="text-xl font-bold mb-3" id="step-1-title">اختر الخدمة</h3>
+                    <p class="text-gray-400" id="step-1-desc">اختر الخدمة التي تحتاجها من قائمة خدماتنا المتنوعة</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-secondary/20 border-2 border-secondary flex items-center justify-center mb-6 text-2xl font-bold text-secondary">2</div>
+                    <h3 class="text-xl font-bold mb-3" id="step-2-title">ادفع مقدماً</h3>
+                    <p class="text-gray-400" id="step-2-desc">قم بالدفع بشكل آمن قبل البدء في العملية</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-accent/20 border-2 border-accent flex items-center justify-center mb-6 text-2xl font-bold text-accent">3</div>
+                    <h3 class="text-xl font-bold mb-3" id="step-3-title">استلم النتيجة</h3>
+                    <p class="text-gray-400" id="step-3-desc">سيقوم الذكاء الاصطناعي بإنجاز المهمة وإرسالها لك فوراً</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 px-4">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-16 gradient-text" id="pricing-title">الأسعار</h2>
+            
+            <div class="glass-card rounded-3xl p-8 max-w-3xl mx-auto">
+                <div class="grid gap-6">
+                    <div class="flex justify-between items-center p-4 rounded-xl bg-surfaceLight/50 hover:bg-surfaceLight transition-colors">
+                        <div class="flex items-center gap-4">
+                            <i class="fas fa-video text-primary text-xl"></i>
+                            <span class="font-semibold text-lg">تلخيص فيديو YouTube</span>
+                        </div>
+                        <span class="text-2xl font-bold text-primary">$3.00</span>
+                    </div>
+                    
+                    <div class="flex justify-between items-center p-4 rounded-xl bg-surfaceLight/50 hover:bg-surfaceLight transition-colors">
+                        <div class="flex items-center gap-4">
+                            <i class="fas fa-id-card text-secondary text-xl"></i>
+                            <span class="font-semibold text-lg">إنشاء السيرة الذاتية (CV)</span>
+                        </div>
+                        <span class="text-2xl font-bold text-secondary">$3.00</span>
+                    </div>
+                    
+                    <div class="flex justify-between items-center p-4 rounded-xl bg-surfaceLight/50 hover:bg-surfaceLight transition-colors">
+                        <div class="flex items-center gap-4">
+                            <i class="fas fa-file-alt text-accent text-xl"></i>
+                            <span class="font-semibold text-lg">كتابة تقرير</span>
+                        </div>
+                        <span class="text-2xl font-bold text-accent">$3.00</span>
+                    </div>
+                    
+                    <div class="flex justify-between items-center p-4 rounded-xl bg-surfaceLight/50 hover:bg-surfaceLight transition-colors">
+                        <div class="flex items-center gap-4">
+                            <i class="fas fa-language text-purple-400 text-xl"></i>
+                            <span class="font-semibold text-lg">الترجمة (لكل 1000 كلمة)</span>
+                        </div>
+                        <span class="text-2xl font-bold text-purple-400">$2.00</span>
+                    </div>
+                </div>
+                
+                <div class="mt-8 p-6 rounded-2xl bg-gradient-to-r from-primary/20 to-secondary/20 border border-primary/30 text-center">
+                    <p class="text-lg mb-2" id="payment-note">💳 الدفع يتم مقدماً قبل بدء العملية</p>
+                    <p class="text-sm text-gray-400" id="payment-secure">جميع المعاملات آمنة ومشفرة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4 bg-surface/30">
+        <div class="max-w-4xl mx-auto">
+            <div class="glass-card rounded-3xl p-8 md:p-12">
+                <h2 class="text-4xl font-bold text-center mb-4 gradient-text" id="contact-title">تواصل معنا</h2>
+                <p class="text-gray-400 text-center mb-12" id="contact-desc">لديك سؤال؟ نحن هنا لمساعدتك على مدار الساعة</p>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4 p-4 rounded-xl bg-surfaceLight/30 hover:bg-surfaceLight/50 transition-colors">
+                            <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center">
+                                <i class="fas fa-envelope text-primary"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-gray-400">البريد الإلكتروني</div>
+                                <div class="font-semibold">support@smartstudy.ai</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4 p-4 rounded-xl bg-surfaceLight/30 hover:bg-surfaceLight/50 transition-colors">
+                            <div class="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center">
+                                <i class="fas fa-phone text-secondary"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-gray-400">واتساب</div>
+                                <div class="font-semibold">+966 50 000 0000</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4 p-4 rounded-xl bg-surfaceLight/30 hover:bg-surfaceLight/50 transition-colors">
+                            <div class="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center">
+                                <i class="fas fa-clock text-accent"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-gray-400">مواعيد العمل</div>
+                                <div class="font-semibold">24/7 - على مدار الساعة</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <form class="space-y-4" onsubmit="handleContact(event)">
+                        <input type="text" placeholder="الاسم" class="w-full px-6 py-4 rounded-xl bg-surface border border-surfaceLight focus:border-primary focus:outline-none transition-colors text-white placeholder-gray-500" required>
+                        <input type="email" placeholder="البريد الإلكتروني" class="w-full px-6 py-4 rounded-xl bg-surface border border-surfaceLight focus:border-primary focus:outline-none transition-colors text-white placeholder-gray-500" required>
+                        <textarea placeholder="رسالتك..." rows="4" class="w-full px-6 py-4 rounded-xl bg-surface border border-surfaceLight focus:border-primary focus:outline-none transition-colors text-white placeholder-gray-500 resize-none" required></textarea>
+                        <button type="submit" class="w-full btn-primary py-4 rounded-xl font-bold text-lg">
+                            إرسال الرسالة
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-4 border-t border-surfaceLight">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+                    <i class="fas fa-brain text-white text-sm"></i>
+                </div>
+                <span class="text-xl font-bold gradient-text">SmartStudy</span>
+            </div>
+            
+            <div class="text-gray-400 text-sm text-center">
+                © 2026 SmartStudy. جميع الحقوق محفوظة.
+            </div>
+            
+            <div class="flex gap-4">
+                <a href="#" class="w-10 h-10 rounded-full bg-surfaceLight flex items-center justify-center hover:bg-primary/20 hover:text-primary transition-all">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="w-10 h-10 rounded-full bg-surfaceLight flex items-center justify-center hover:bg-primary/20 hover:text-primary transition-all">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="w-10 h-10 rounded-full bg-surfaceLight flex items-center justify-center hover:bg-primary/20 hover:text-primary transition-all">
+                    <i class="fab fa-telegram"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Service Modal -->
+    <div id="service-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="glass-card rounded-3xl p-8 max-w-md w-full relative animate-slide-up">
+            <button onclick="closeServiceModal()" class="absolute top-4 left-4 w-10 h-10 rounded-full bg-surfaceLight flex items-center justify-center hover:bg-red-500/20 hover:text-red-500 transition-all">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="text-center mb-6">
+                <div id="modal-icon" class="w-20 h-20 mx-auto rounded-2xl bg-primary/20 flex items-center justify-center mb-4">
+                    <i class="fas fa-robot text-4xl text-primary"></i>
+                </div>
+                <h3 id="modal-title" class="text-2xl font-bold mb-2">خدمة الذكاء الاصطناعي</h3>
+                <p id="modal-desc" class="text-gray-400 text-sm">سيقوم الذكاء الاصطناعي بإنجاز هذه المهمة باحترافية عالية</p>
+            </div>
+            
+            <div class="bg-surfaceLight/30 rounded-xl p-4 mb-6">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-gray-400">السعر:</span>
+                    <span id="modal-price" class="text-2xl font-bold text-primary">$3</span>
+                </div>
+                <div class="flex justify-between items-center text-sm">
+                    <span class="text-gray-500">وقت التنفيذ:</span>
+                    <span class="text-green-400">فوري - 5 دقائق</span>
+                </div>
+            </div>
+            
+            <div id="modal-form" class="space-y-4">
+                <div id="input-container">
+                    <!-- Dynamic input based on service -->
+                </div>
+                <button onclick="processPayment()" class="w-full btn-primary py-4 rounded-xl font-bold text-lg flex items-center justify-center gap-2">
+                    <i class="fas fa-credit-card"></i>
+                    <span id="pay-btn">ادفع الآن</span>
+                </button>
+            </div>
+            
+            <div id="processing-state" class="hidden text-center py-8">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full border-4 border-primary border-t-transparent animate-spin"></div>
+                <p class="text-primary font-semibold">جاري معالجة طلبك...</p>
+                <p class="text-sm text-gray-400 mt-2">الذكاء الاصطناعي يعمل على إنجاز مهمتك</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Translations
+        const translations = {
+            ar: {
+                langBtn: 'English',
+                navServices: 'الخدمات',
+                navPricing: 'الأسعار',
+                navContact: 'تواصل معنا',
+                heroDesc: 'خدمات ذكية للطلاب: تلخيص الفيديوهات، إنشاء السير الذاتية، كتابة التقارير والترجمة الاحترافية - كلها باستخدام أحدث تقنيات الذكاء الاصطناعي',
+                servicesTitle: 'خدماتنا الذكية',
+                servicesDesc: 'اختر الخدمة التي تحتاجها وسيقوم الذكاء الاصطناعي بإنجازها باحترافية عالية',
+                service1Title: 'تلخيص فيديوهات YouTube',
+                service1Desc: 'أرسل رابط أي فيديو وسنقدم لك ملخصاً ذكياً مع النقاط الرئيسية',
+                service2Title: 'إنشاء السيرة الذاتية',
+                service2Desc: 'CV احترافي بتصميم عصري يبرز مهاراتك وخبراتك بشكل جذاب',
+                service3Title: 'كتابة التقارير',
+                service3Desc: 'تقارير أكاديمية ومهنية منظمة بدقة عالية ومصادر موثوقة',
+                service4Title: 'الترجمة الاحترافية',
+                service4Desc: 'ترجمة دقيقة بين العربية والإنجليزية مع مراعاة السياق الثقافي',
+                howTitle: 'كيف يعمل؟',
+                step1Title: 'اختر الخدمة',
+                step1Desc: 'اختر الخدمة التي تحتاجها من قائمة خدماتنا المتنوعة',
+                step2Title: 'ادفع مقدماً',
+                step2Desc: 'قم بالدفع بشكل آمن قبل البدء في العملية',
+                step3Title: 'استلم النتيجة',
+                step3Desc: 'سيقوم الذكاء الاصطناعي بإنجاز المهمة وإرسالها لك فوراً',
+                pricingTitle: 'الأسعار',
+                paymentNote: '💳 الدفع يتم مقدماً قبل بدء العملية',
+                paymentSecure: 'جميع المعاملات آمنة ومشفرة',
+                contactTitle: 'تواصل معنا',
+                contactDesc: 'لديك سؤال؟ نحن هنا لمساعدتك على مدار الساعة',
+                payBtn: 'ادفع الآن',
+                orderNow: 'اطلب الآن'
+            },
+            en: {
+                langBtn: 'العربية',
+                navServices: 'Services',
+                navPricing: 'Pricing',
+                navContact: 'Contact',
+                heroDesc: 'Smart services for students: Video summarization, CV creation, report writing, and professional translation - all using the latest AI technology',
+                servicesTitle: 'Our Smart Services',
+                servicesDesc: 'Choose the service you need and AI will complete it with high professionalism',
+                service1Title: 'YouTube Video Summarization',
+                service1Desc: 'Send any video link and get an intelligent summary with key points',
+                service2Title: 'CV Creation',
+                service2Desc: 'Professional CV with modern design highlighting your skills and experience',
+                service3Title: 'Report Writing',
+                service3Desc: 'Academic and professional reports with high accuracy and reliable sources',
+                service4Title: 'Professional Translation',
+                service4Desc: 'Accurate translation between Arabic and English with cultural context',
+                howTitle: 'How It Works?',
+                step1Title: 'Choose Service',
+                step1Desc: 'Select the service you need from our diverse list',
+                step2Title: 'Pay Upfront',
+                step2Desc: 'Make secure payment before starting the process',
+                step3Title: 'Get Results',
+                step3Desc: 'AI will complete the task and send it to you immediately',
+                pricingTitle: 'Pricing',
+                paymentNote: '💳 Payment is required upfront before starting',
+                paymentSecure: 'All transactions are secure and encrypted',
+                contactTitle: 'Contact Us',
+                contactDesc: 'Have a question? We are here to help 24/7',
+                payBtn: 'Pay Now',
+                orderNow: 'Order Now'
+            }
+        };
+
+        let currentLang = 'ar';
+        let currentService = null;
+
+        // Create particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // Language toggle
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            const t = translations[currentLang];
+            const html = document.documentElement;
+            
+            if (currentLang === 'en') {
+                html.setAttribute('dir', 'ltr');
+                html.setAttribute('lang', 'en');
+                document.body.style.fontFamily = "'Inter', sans-serif";
+            } else {
+                html.setAttribute('dir', 'rtl');
+                html.setAttribute('lang', 'ar');
+                document.body.style.fontFamily = "'Cairo', sans-serif";
+            }
+            
+            // Update all text elements
+            document.getElementById('lang-btn').textContent = t.langBtn;
+            document.querySelectorAll('.nav-link')[0].textContent = t.navServices;
+            document.querySelectorAll('.nav-link')[1].textContent = t.navPricing;
+            document.querySelectorAll('.nav-link')[2].textContent = t.navContact;
+            document.getElementById('hero-desc').textContent = t.heroDesc;
+            document.getElementById('services-title').textContent = t.servicesTitle;
+            document.getElementById('services-desc').textContent = t.servicesDesc;
+            document.getElementById('service-1-title').textContent = t.service1Title;
+            document.getElementById('service-1-desc').textContent = t.service1Desc;
+            document.getElementById('service-2-title').textContent = t.service2Title;
+            document.getElementById('service-2-desc').textContent = t.service2Desc;
+            document.getElementById('service-3-title').textContent = t.service3Title;
+            document.getElementById('service-3-desc').textContent = t.service3Desc;
+            document.getElementById('service-4-title').textContent = t.service4Title;
+            document.getElementById('service-4-desc').textContent = t.service4Desc;
+            document.getElementById('how-title').textContent = t.howTitle;
+            document.getElementById('step-1-title').textContent = t.step1Title;
+            document.getElementById('step-1-desc').textContent = t.step1Desc;
+            document.getElementById('step-2-title').textContent = t.step2Title;
+            document.getElementById('step-2-desc').textContent = t.step2Desc;
+            document.getElementById('step-3-title').textContent = t.step3Title;
+            document.getElementById('step-3-desc').textContent = t.step3Desc;
+            document.getElementById('pricing-title').textContent = t.pricingTitle;
+            document.getElementById('payment-note').textContent = t.paymentNote;
+            document.getElementById('payment-secure').textContent = t.paymentSecure;
+            document.getElementById('contact-title').textContent = t.contactTitle;
+            document.getElementById('contact-desc').textContent = t.contactDesc;
+            document.getElementById('pay-btn').textContent = t.payBtn;
+            
+            // Update buttons
+            document.querySelectorAll('.glass-card button').forEach(btn => {
+                if (btn.textContent.includes('اطلب') || btn.textContent.includes('Order')) {
+                    btn.textContent = t.orderNow;
+                }
+            });
+        }
+
+        // Mobile menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+        }
+
+        // Service Modal
+        function openServiceModal(service) {
+            currentService = service;
+            const modal = document.getElementById('service-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalDesc = document.getElementById('modal-desc');
+            const modalPrice = document.getElementById('modal-price');
+            const modalIcon = document.getElementById('modal-icon');
+            const inputContainer = document.getElementById('input-container');
+            
+            const services = {
+                video: {
+                    title: currentLang === 'ar' ? 'تلخيص فيديو YouTube' : 'YouTube Video Summary',
+                    desc: currentLang === 'ar' ? 'أدخل رابط الفيديو وسيقوم AI بتلخيصه' : 'Enter video link and AI will summarize it',
+                    price: '$3',
+                    icon: 'fa-video',
+                    color: 'primary',
+                    input: '<input type="url" placeholder="https://youtube.com/watch?v=..." class="w-full px-4 py-3 rounded-xl bg-surface border border-surfaceLight focus:border-primary focus:outline-none text-white" required>'
+                },
+                cv: {
+                    title: currentLang === 'ar' ? 'إنشاء السيرة الذاتية' : 'Create CV',
+                    desc: currentLang === 'ar' ? 'أدخل معلوماتك وسيقوم AI بإنشاء CV احترافي' : 'Enter your info and AI will create a professional CV',
+                    price: '$3',
+                    icon: 'fa-id-card',
+                    color: 'secondary',
+                    input: '<textarea placeholder="' + (currentLang === 'ar' ? 'المهارات، الخبرات، التعليم...' : 'Skills, experience, education...') + '" rows="3" class="w-full px-4 py-3 rounded-xl bg-surface border border-surfaceLight focus:border-secondary focus:outline-none text-white resize-none" required></textarea>'
+                },
+                report: {
+                    title: currentLang === 'ar' ? 'كتابة تقرير' : 'Write Report',
+                    desc: currentLang === 'ar' ? 'حدد موضوع التقرير والمتطلبات' : 'Specify report topic and requirements',
+                    price: '$3',
+                    icon: 'fa-file-alt',
+                    color: 'accent',
+                    input: '<input type="text" placeholder="' + (currentLang === 'ar' ? 'عنوان التقرير' : 'Report title') + '" class="w-full px-4 py-3 rounded-xl bg-surface border border-surfaceLight focus:border-accent focus:outline-none text-white mb-3" required><textarea placeholder="' + (currentLang === 'ar' ? 'التفاصيل والمتطلبات...' : 'Details and requirements...') + '" rows="2" class="w-full px-4 py-3 rounded-xl bg-surface border border-surfaceLight focus:border-accent focus:outline-none text-white resize-none" required></textarea>'
+                },
+                translate: {
+                    title: currentLang === 'ar' ? 'الترجمة الاحترافية' : 'Professional Translation',
+                    desc: currentLang === 'ar' ? 'أدخل النص للترجمة' : 'Enter text for translation',
+                    price: '$2',
+                    icon: 'fa-language',
+                    color: 'purple-400',
+                    input: '<textarea placeholder="' + (currentLang === 'ar' ? 'النص المراد ترجمته...' : 'Text to translate...') + '" rows="4" class="w-full px-4 py-3 rounded-xl bg-surface border border-surfaceLight focus:border-purple-400 focus:outline-none text-white resize-none" required></textarea>'
+                }
+            };
+            
+            const s = services[service];
+            modalTitle.textContent = s.title;
+            modalDesc.textContent = s.desc;
+            modalPrice.textContent = s.price;
+            modalPrice.className = 'text-2xl font-bold text-' + s.color;
+            modalIcon.innerHTML = '<i class="fas ' + s.icon + ' text-4xl text-' + s.color + '"></i>';
+            inputContainer.innerHTML = s.input;
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeServiceModal() {
+            const modal = document.getElementById('service-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.getElementById('modal-form').classList.remove('hidden');
+            document.getElementById('processing-state').classList.add('hidden');
+        }
+
+        function processPayment() {
+            document.getElementById('modal-form').classList.add('hidden');
+            document.getElementById('processing-state').classList.remove('hidden');
+            
+            // Simulate AI processing
+            setTimeout(() => {
+                alert(currentLang === 'ar' ? 'تم إتمام العملية بنجاح! سيتم إرسال النتيجة إلى بريدك الإلكتروني.' : 'Process completed successfully! Results will be sent to your email.');
+                closeServiceModal();
+            }, 3000);
+        }
+
+        function handleContact(e) {
+            e.preventDefault();
+            alert(currentLang === 'ar' ? 'تم إرسال رسالتك! سنرد عليك في أقرب وقت.' : 'Message sent! We will reply soon.');
+            e.target.reset();
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-darker/80', 'backdrop-blur-xl');
+            } else {
+                navbar.classList.remove('bg-darker/80', 'backdrop-blur-xl');
+            }
+        });
+
+        // Initialize
+        createParticles();
+    </script>
+</body>
+</html>
